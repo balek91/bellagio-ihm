@@ -35,4 +35,8 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           port: 22
           local_dir: dist/
-          remote_dir: /homez.1566/camionj/www/
+          remote_dir: www/
+          script: |
+            set cmd:fail-exit
+            mirror --reverse --verbose dist/ www/
+            bye
