@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bellagio — Pizza qui s'envole au scroll</title>
+<style>
+:root{--forest:#0A3923;--cream:#F7F1E5;--gold:#C7A43B}
+*{box-sizing:border-box}html,body{margin:0;background:var(--cream);color:var(--forest);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.scroll-section{position:relative;min-height:400vh;background:radial-gradient(ellipse at 50% 40%,#fffdf7,var(--cream) 65%)}
+.stage{position:sticky;top:0;height:100svh;min-height:540px;display:grid;place-items:center;overflow:hidden;padding:24px}
+.copy{position:absolute;z-index:3;top:clamp(28px,7vh,76px);left:50%;transform:translateX(-50%);width:min(92%,780px);text-align:center;pointer-events:none}
+.kicker{text-transform:uppercase;letter-spacing:.24em;font-size:.7rem;font-weight:750;color:#92782a}
+h1{font:500 clamp(2.15rem,5.4vw,4.7rem)/.98 Georgia,serif;margin:.5rem 0 .65rem;letter-spacing:-.035em}
+.intro{max-width:42rem;margin:auto;font-size:clamp(.9rem,1.35vw,1.08rem);line-height:1.55;opacity:.78}
+.pizza{width:min(78vw,76vh,780px);aspect-ratio:1312/1199;position:relative;z-index:1;filter:drop-shadow(0 26px 26px rgba(10,57,35,.14))}
+svg{width:100%;height:100%;display:block;overflow:visible}
+.bottom{position:absolute;bottom:clamp(22px,5vh,48px);left:clamp(20px,4vw,56px);font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;opacity:.66}
+.progress{position:absolute;bottom:clamp(22px,5vh,48px);right:clamp(20px,4vw,56px);font-size:.78rem;font-variant-numeric:tabular-nums}
+.track{position:absolute;left:50%;bottom:clamp(26px,5vh,52px);height:1px;width:62px;background:rgba(10,57,35,.22);transform:translateX(-50%);overflow:hidden}.track span{display:block;width:100%;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.end{min-height:70vh;display:grid;place-items:center;text-align:center;padding:12vw 24px;background:var(--forest);color:var(--cream)}
+.end h2{font:500 clamp(2.3rem,5vw,4.6rem)/1 Georgia,serif;max-width:11ch;margin:0 auto 1rem}.end p{max-width:38rem;line-height:1.75;opacity:.8}
+@media(max-width:620px){.pizza{width:min(94vw,68vh)}.copy{top:6vh}.intro{max-width:30rem}.bottom{display:none}}
+@media(prefers-reduced-motion:reduce){.scroll-section{min-height:100vh}.stage{position:relative}}
+</style></head><body>
+<section class="scroll-section" id="scrollSection"><div class="stage">
+<header class="copy"><div class="kicker">Bellagio · Pizza Émeraude</div><h1>Une part s'envole<br>à chaque scroll.</h1>
+<p class="intro">Fais défiler la page : les parts se soulèvent et s'envolent une à une, comme si la pizza était dégustée au fil de ton parcours.</p></header>
+<div class="pizza"><svg id="pizzaSvg" viewBox="0 0 1312 1199" role="img" aria-label="Pizza Émeraude en huit parts qui s'envolent">
+<defs id="defs"></defs><g id="parts"></g></svg></div>
+<div class="bottom">Scroll · À partager</div><div class="progress" id="progress">8 parts · Pizza entière</div><div class="track"><span id="fill"></span></div>
+</div></section>
+<section class="end"><div><h2>La dernière part s'envole.</h2><p>Émeraude : base pesto et crème fraîche, Fior di latte, lardons fumés, poivrons et chèvre.</p></div></section>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(()=>{const NS="http://www.w3.org/2000/svg",defs=document.querySelector("#defs"),root=document.querySelector("#parts"),label=document.querySelector("#progress"),fill=document.querySelector("#fill");
+const cx=656,cy=599.5,r=760,count=8,source="./pizza-emeraude-transparent.png",parts=[];
+function point(a){return[cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+function wedge(a0,a1){const p0=point(a0),p1=point(a1);return`M${cx},${cy} L${p0[0]},${p0[1]} A${r},${r} 0 0 1 ${p1[0]},${p1[1]} Z`}
+for(let i=0;i<count;i++){const a0=-Math.PI/2+i*2*Math.PI/count,a1=a0+2*Math.PI/count,mid=(a0+a1)/2;
+ const clip=document.createElementNS(NS,"clipPath");clip.id="clip"+i;clip.setAttribute("clipPathUnits","userSpaceOnUse");const path=document.createElementNS(NS,"path");path.setAttribute("d",wedge(a0,a1));clip.appendChild(path);defs.appendChild(clip);
+ const g=document.createElementNS(NS,"g");g.classList.add("part");g.setAttribute("data-index",i);
+ const im=document.createElementNS(NS,"image");im.setAttribute("href",source);im.setAttribute("x",0);im.setAttribute("y",0);im.setAttribute("width",1312);im.setAttribute("height",1199);im.setAttribute("preserveAspectRatio","xMidYMid meet");im.setAttribute("clip-path",`url(#clip${i})`);g.appendChild(im);root.appendChild(g);parts.push({g,mid,i});}
+if(matchMedia("(prefers-reduced-motion:reduce)").matches||!window.gsap||!window.ScrollTrigger){label.textContent="Pizza entière · 8 parts";return}
+gsap.registerPlugin(ScrollTrigger);
+const tl=gsap.timeline({scrollTrigger:{trigger:"#scrollSection",start:"top top",end:"bottom bottom",scrub:.55,invalidateOnRefresh:true,onUpdate(s){const left=Math.max(0,8-Math.floor(s.progress*8));label.textContent=left===8?"8 parts · Pizza entière":left===0?"Pizza dégustée · 0 part":`${left} part${left>1?"s":""} restante${left>1?"s":""}`;gsap.set(fill,{scaleX:s.progress})}}});
+// Each slice gets a staggered scroll interval and flies upward with a slight outward arc and rotation.
+// Positioning is in SVG user-space, so the pieces stay aligned responsively.
+parts.forEach((p,i)=>{const outward=Math.cos(p.mid)*70, sideways=Math.sin(p.mid)*35;
+ tl.to(p.g,{x:outward+sideways,y:-920-(i%3)*70,rotation:(i%2?1:-1)*(22+6*i),scale:.48,opacity:0,transformOrigin:"656px 599.5px",duration:.12,ease:"power1.in"},0.08+i*.105);
+});
+tl.to("#pizzaSvg",{scale:.97,transformOrigin:"50% 50%",duration:1,ease:"none"},0);
+})();
+</script></body></html>

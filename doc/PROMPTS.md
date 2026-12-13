@@ -85,47 +85,30 @@ Follow-up:
 
 ---
 
-## Image prompts (food flat-lays)
+## Prompt utilisé pour les sept dernières pizzas
 
-All 27 images were made **in one chat** so the light, colour palette and overall look match. Each is placed separately in code.
+Les sept photos ci-dessous sont présentes et reliées au site. Ce prompt est conservé si une image doit être régénérée ; joindre une photo existante, par exemple `public/images/pizzas/pizza-margarita.png`, comme référence.
 
-> I'm building a warm, modern Italian pizza food-truck website for "Bellagio". Its visual identity uses deep forest green, warm golden yellow and soft cream. It has an interactive section showing a round Italian trattoria table from directly above: 24 whole pizzas sit in a ring on a cream linen tablecloth with understated forest-green and golden-yellow details; the table rotates to each pizza, and when a pizza is opened, small loose ingredients from its recipe appear around it. I place every image separately in code, so I need 27 SEPARATE images, one after another, all in exactly the same style. Make image 1 now, then continue with the next each time I say "next".
+> I'm creating food photos for the Camion Bellagio pizza website. Generate the 7 missing pizzas below, **one separate image at a time**, in the same style as the attached reference. Generate the first image now; each time I say "next", generate the next pizza on the list.
 >
-> **Rules for every image**
-> - Camera exactly straight down from above (90° top-down flat lay). No perspective, no tilt, no angle.
-> - Soft warm daylight from the top-left, soft short shadow toward the bottom-right. Same light in every image.
-> - High-end editorial food photography, photorealistic, rich natural colours, very sharp, appetising.
-> - Tableware: for pizzas 2–25, use the same round, handmade matte cream stoneware plate with a thin deep-green rim, understated and consistent with Bellagio's colours.
-> - Images 2–27: transparent background (PNG with alpha). Only the pizza on its plate (images 2–25) or ingredients (images 26–27), with its own soft shadow. No tablecloth, no hands, no text, no logos, no pizza cutters crossing the edge.
-> - Pizzas: whole and perfectly round, centred on the plate, with a clearly visible golden crust and toppings; plate fills ~90% of a 1024×1024 square.
+> **Consistent style for all seven images**
+> - Photorealistic, appetising, high-end editorial food photography; camera exactly overhead at 90°, with no perspective or tilt.
+> - Soft warm daylight from the top-left and a subtle shadow toward the bottom-right.
+> - A matching round cream stoneware plate with a thin dark-green rim, centred and filling about 90% of a square image.
+> - A truly transparent background (PNG with an alpha channel), including around the plate and its soft shadow. Do not draw a checkerboard, black background, tablecloth, text, logo, hands or utensils.
+> - Show one whole round pizza with a golden crust, except for the calzone, which must be a folded half-moon. Match the listed ingredients; do not add unlisted toppings.
 >
-> **The 27 images**
-> 1. **linen**: a seamless tileable texture of cream/beige woven linen with a very subtle deep-green and golden-yellow checked detail, flat and evenly lit, fine visible weave, no folds, no shadows, no vignette.
-> 2. **pizza-margarita**: classic round tomato pizza with Fior di latte mozzarella, black olives and oregano; generous, appetising toppings, clearly visible golden crust.
-> 3. **pizza-reine**: tomato pizza with Fior di latte mozzarella, fresh mushrooms, white ham, black olives and oregano; evenly distributed toppings, clearly visible golden crust.
-> 4. **pizza-speciale**: pizza with a honey-mustard base, Fior di latte mozzarella, chicken, onions, peppers and parmesan; clearly visible golden crust.
-> 5. **pizza-truffee**: pizza with truffle cream, Fior di latte mozzarella, fresh mushrooms, prosciutto and parmesan; earthy, elegant toppings, clearly visible golden crust.
-> 6. **pizza-vesuviana**: tomato pizza with Fior di latte mozzarella, anchovies, black olives and oregano; clearly visible golden crust.
-> 7. **pizza-primavera**: tomato pizza with Fior di latte mozzarella, cherry tomatoes, peppers and egg; colourful, clearly visible golden crust.
-> 8. **pizza-verde**: tomato pizza with Fior di latte mozzarella, fresh mushrooms, peppers, artichokes, onions and tarragon; colourful, clearly visible golden crust.
-> 9. **pizza-figuera**: tomato pizza with Fior di latte mozzarella, figs, prosciutto and goat cheese; sweet-and-savory toppings, clearly visible golden crust.
-> 10. **pizza-mergueza**: tomato pizza with Fior di latte mozzarella, sliced merguez sausage, marinated peppers, onions and a baked egg; clearly visible golden crust.
-> 11. **pizza-toscane**: tomato pizza with Fior di latte mozzarella, chorizo, minced beef, onions and a drizzle of crème fraîche added after baking; clearly visible golden crust.
-> 12. **pizza-calzone**: a folded half-moon calzone with tomato, mozzarella, mushrooms, white ham and egg inside, golden blistered crust, a little tomato and melted cheese peeking out.
-> 13. **pizza-bellaquatro**: tomato pizza with Fior di latte mozzarella, mushrooms, artichokes, white ham, cherry tomatoes and black olives, split into four tidy quarters; clearly visible golden crust.
-> 14. **pizza-fermiere**: crème fraîche base pizza (white, no tomato sauce) with Fior di latte mozzarella, chicken and peppers; clearly visible golden crust.
-> 15. **pizza-rustica**: crème fraîche base pizza with Fior di latte mozzarella, fresh mushrooms, minced beef and melting camembert slices; clearly visible golden crust.
-> 16. **pizza-fondante**: crème fraîche base pizza with Fior di latte mozzarella, potato slices, smoked bacon lardons, melting reblochon and onions; clearly visible golden crust.
-> 17. **pizza-fromagere**: crème fraîche base pizza with Fior di latte mozzarella, gorgonzola, camembert and parmesan; rich, bubbling cheese, clearly visible golden crust.
-> 18. **pizza-dolcevita**: crème fraîche base pizza with Fior di latte mozzarella, walnuts, prosciutto, goat cheese and a drizzle of honey; clearly visible golden crust.
-> 19. **pizza-pesto**: crème fraîche base pizza with Fior di latte mozzarella, cherry tomatoes, prosciutto, parmesan shavings and spoonfuls of green pesto; clearly visible golden crust.
-> 20. **pizza-boursina**: crème fraîche base pizza with Fior di latte mozzarella, fresh mushrooms, minced beef, dollops of Boursin cheese and a baked egg; clearly visible golden crust.
-> 21. **pizza-burrabella**: crème fraîche base pizza with Fior di latte mozzarella, cherry tomatoes, prosciutto and a whole creamy burrata in the centre; clearly visible golden crust.
-> 22. **pizza-tuna**: crème fraîche base pizza with Fior di latte mozzarella, flaked tuna, onions, black olives and tarragon; clearly visible golden crust.
-> 23. **pizza-salmone**: crème fraîche base pizza with Fior di latte mozzarella, ribbons of smoked salmon, tarragon and thin lemon slices; clearly visible golden crust.
-> 24. **pizza-emeraude**: pesto and crème fraîche base with Fior di latte mozzarella, smoked bacon lardons, peppers and goat cheese; clearly visible golden crust.
-> 25. **pizza-libera**: an appetising example of the customizable pizza: tomato base, Fior di latte mozzarella and four toppings chosen from the ingredients shown in this set; clearly visible golden crust.
-> 26. **props-1**: one square image with 19 small loose pizza ingredients in a tidy 5×4 grid, none touching, one space left empty: ripe tomato, Fior di latte mozzarella, black olives, oregano sprig, fresh mushrooms, white ham slice, prosciutto slice, cooked chicken pieces, red onion, bell pepper, marinated pepper strips, parmesan shavings, anchovy fillets, cherry tomatoes, egg, artichoke, tarragon sprig, fig, goat cheese round.
-> 27. **props-2**: one square image with 19 small loose pizza ingredients in a tidy 5×4 grid, none touching, one space left empty: potato slices, minced beef, sliced chorizo, merguez sausage, small ramekin of crème fraîche, small ramekin of pesto, smoked bacon lardons, honey dipper with honey, mustard in a small ramekin, small ramekin of truffle cream, camembert wedge, reblochon wedge, gorgonzola wedge, walnuts, Boursin cheese, burrata, flaked tuna, smoked salmon slice, lemon slice.
->
-> If you cannot make a transparent background, use a perfectly flat solid pure black background instead.
+> **Images to generate, in order**
+> 1. **pizza-toscane.png**: tomato base, Fior di latte mozzarella, chorizo, minced beef, onions and crème fraîche added after baking.
+> 2. **pizza-calzone.png**: folded half-moon calzone with tomato, Fior di latte mozzarella, fresh mushrooms, white ham and egg inside; golden blistered crust, with a little tomato and melted cheese visible.
+> 3. **pizza-fermiere.png**: crème fraîche base, Fior di latte mozzarella, chicken and peppers.
+> 4. **pizza-rustica.png**: crème fraîche base, Fior di latte mozzarella, fresh mushrooms, minced beef and melted camembert.
+> 5. **pizza-pesto.png**: crème fraîche base, Fior di latte mozzarella, cherry tomatoes, prosciutto, parmesan and green pesto.
+> 6. **pizza-boursina.png**: crème fraîche base, Fior di latte mozzarella, fresh mushrooms, minced beef, Boursin cheese and a baked egg.
+> 7. **pizza-salmone.png**: crème fraîche base, Fior di latte mozzarella, salmon, tarragon and lemon.
+
+Pour remplacer une image, l'enregistrer avec le nom indiqué dans `public/images/pizzas/`. Respecter les majuscules et minuscules du nom réel du fichier. La photo actuelle de la Salmone comporte des tomates et de la roquette, absentes de la recette.
+
+### Transparence des photos existantes
+
+Les 24 photos actuellement présentes ont des zones transparentes aux coins. Les six photos signalées précédemment ont été remplacées par des versions avec transparence.
