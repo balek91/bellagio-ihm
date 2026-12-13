@@ -32,7 +32,7 @@ Le téléphone et l'adresse e-mail affichés dans la section se modifient dans `
 
 ## Comptes utilisateurs
 
-Le site reste public. L'icône dans l'en-tête donne accès à la connexion et à la création de compte, par e-mail ou avec Google et Apple.
+Le site reste public. L'icône de compte est masquée : pour la réafficher dans l'en-tête, passer `navigation.showAccount` à `true` dans `src/data/index.js`. Le code et l'accès direct à la page de connexion restent disponibles.
 
 1. Dans le projet Supabase, récupérez l'URL et la clé **publishable** (ou l'ancienne clé `anon`) depuis **Connect**. Copiez `.env.example` vers `.env.local` et renseignez ces deux valeurs, puis redémarrez Vite. Les variables `VITE_` sont publiques : n'y mettez jamais de clé `service_role` ou secrète.
 2. Dans **Authentication → Providers**, activez Email et, si souhaité, la confirmation par e-mail.

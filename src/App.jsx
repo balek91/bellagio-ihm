@@ -216,7 +216,7 @@ function App() {
             </svg>
           </a>
         </nav>
-        <Account />
+        {navigation.showAccount && <Account />}
       </header>
 
       <main>
@@ -387,7 +387,7 @@ function App() {
             <div className="full-menu-heading">
               <span className="small-label">{menu.moreLabel}</span>
               <h3>{menu.moreTitle}</h3>
-              <img className="full-menu-truck" src="/images/logo/bellagio_camion_fumee_realiste_cheminee_un_peu_arriere.webp" alt="Camion Bellagio en mouvement" />
+              <img className="full-menu-truck" src="/images/logo/bellagio_camion_fumee_arriere_realiste_96f.webp" alt="Camion Bellagio en mouvement" />
             </div>
             <div className="menu-categories">
               {menuCategories.map(({ id, label, pizzas: categoryMenu }) => {

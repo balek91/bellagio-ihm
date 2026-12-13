@@ -13,10 +13,11 @@ export const site = {
   },
   navigation: {
     label: 'Navigation principale',
+    showAccount: false,
     open: 'Ouvrir le menu',
     close: 'Fermer le menu',
     links: [
-      { label: 'La carte', href: '#carte' },
+      { label: 'Pizza du moment', href: '#carte' },
       { label: 'Notre carte', href: '#carte-interactive' },
       { label: 'Nous trouver', href: '#emplacements' },
       { label: 'Contact', href: '#contact' },
